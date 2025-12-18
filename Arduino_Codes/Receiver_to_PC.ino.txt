@@ -1,0 +1,15 @@
+// Receiver_to_PC.ino
+// This Arduino only acts as a transparent gateway:
+// XBee (wireless) → Arduino → USB → PC (Python plotter)
+
+void setup() {
+  Serial.begin(9600);          // Must match XBee baud rate
+  Serial.println("Gateway Ready – Forwarding Zigbee packets to PC");
+}
+
+void loop() {
+  if (Serial.available()) {
+    // Everything that arrives from the wireless XBee is immediately sent to PC
+    Serial.write(Serial.read());
+  }
+}
